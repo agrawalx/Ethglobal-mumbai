@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { equalLayers } from "../src/providers.ts";
+import { equalLayers } from "../src/providers/providers.ts";
 
 test("equal layer split only for same-memory members", () => {
   assert.equal(equalLayers([{ mem_gb: 16 }, { mem_gb: 16 }, { mem_gb: 16 }, { mem_gb: 16 }]), true);

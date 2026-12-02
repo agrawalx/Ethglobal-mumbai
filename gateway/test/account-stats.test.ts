@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { ArkivAccountStats } from '@gpupool/shared';
-import { accountStatsSnapshot, startAccountStatsPublisher } from '../src/account-stats.ts';
+import { accountStatsSnapshot, startAccountStatsPublisher } from '../src/accounts/account-stats.ts';
 import { createApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
 import { openDb } from '../src/db.ts';
 import { signer, testAccount, testDirectory, TEST_JWT_SECRET, TEST_NODE } from './helpers.ts';
-import { recordHeartbeat, countRouted } from '../src/reliability.ts';
+import { recordHeartbeat, countRouted } from '../src/providers/reliability.ts';
 const cfg = loadConfig({ DATABASE_PATH: ':memory:', POOL_COORDINATOR_URL: 'http://127.0.0.1:3001', JWT_SECRET: TEST_JWT_SECRET });
 
 test('account stats publish cumulative earned/spent, contribution ratio and minimum score; omit all private fields', async () => {

@@ -1,4 +1,4 @@
-"""Loader for the gpupool runtime hooks (post-MVP P5, docs/POST_MVP_PLAN.md).
+"""Loader for the gpupool runtime hooks (post-MVP P5, docs/architecture/spec.md).
 
 pool/lib.sh puts pool/hooks on PYTHONPATH and sets GPUPOOL_HOOKS=1, so every Python process of
 `parallax run` / `parallax join` (and their children) imports this file at start. Parallax is not

@@ -1,6 +1,6 @@
 import { keccak256, toHex, type Hex } from "viem";
-import { ZERO_ROOT } from "../src/merkle.ts";
-import type { Claim, EpochState, SettlementChain, SignedTx } from "../src/settlement.ts";
+import { ZERO_ROOT } from "../src/payments/merkle.ts";
+import type { Claim, EpochState, SettlementChain, SignedTx } from "../src/payments/settlement.ts";
 const PAYER = `0x${"c1".repeat(20)}` as Hex;
 
 export class FakeChain implements SettlementChain {

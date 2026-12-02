@@ -4,8 +4,8 @@ import { createPublicClient, createWalletClient, http, type Hex } from "viem";
 import { hederaTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { PayoutsResponse } from "@gpupool/shared";
-import { PAYOUT_ABI, privateKey } from "../src/payout-chain.ts";
-import { verifyPayoutProof } from "../src/merkle.ts";
+import { PAYOUT_ABI, privateKey } from "../src/payments/payout-chain.ts";
+import { verifyPayoutProof } from "../src/payments/merkle.ts";
 
 const { values } = parseArgs({ options: { broadcast: { type: "boolean", default: false }, epoch: { type: "string" } } });
 const e = process.env;

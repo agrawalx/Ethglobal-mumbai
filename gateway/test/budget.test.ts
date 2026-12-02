@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadConfig } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
-import { costMc } from "../src/ledger.ts";
-import { affordableTokens, learnedNeed, MIN_ANSWER, pickMaxTokens } from "../src/budget.ts";
+import { costMc } from "../src/payments/ledger.ts";
+import { affordableTokens, learnedNeed, MIN_ANSWER, pickMaxTokens } from "../src/accounts/budget.ts";
 import { testAccount } from "./helpers.ts";
 
 const cfg = loadConfig({ POOL_COORDINATOR_URL: "http://127.0.0.1:1", DATABASE_PATH: ":memory:" });

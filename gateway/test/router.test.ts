@@ -5,9 +5,9 @@ import type { ArkivPool } from "@gpupool/shared";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { createRouter, type Directory } from "../src/router.ts";
-import { countPool, poolReliability, recordPoolUp, refreshPoolReliability } from "../src/reliability.ts";
-import { poolContextLength, poolState } from "../src/route.ts";
+import { createRouter, type Directory } from "../src/providers/router.ts";
+import { countPool, poolReliability, recordPoolUp, refreshPoolReliability } from "../src/providers/reliability.ts";
+import { poolContextLength, poolState } from "../src/providers/route.ts";
 import { balance, signer, testAccount, testDirectory, TEST_JWT_SECRET, TEST_NODE } from "./helpers.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";

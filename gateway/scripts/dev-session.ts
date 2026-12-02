@@ -10,8 +10,8 @@
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { signerFromSeed } from "../src/events.ts";
-import { loginOrCreate } from "../src/accounts.ts";
-import { issueToken } from "../src/auth.ts";
+import { loginOrCreate } from "../src/accounts/accounts.ts";
+import { issueToken } from "../src/accounts/auth.ts";
 
 const cfg = loadConfig();
 if (!cfg.env.JWT_SECRET || !cfg.env.GATEWAY_SIGNING_KEY) throw new Error("JWT_SECRET and GATEWAY_SIGNING_KEY are required");

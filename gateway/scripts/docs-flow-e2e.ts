@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end check of the docs-page flow over real HTTP (docs/DOCS-API-KEYS.md):
+ * End-to-end check of the docs-page flow over real HTTP (gateway/README.md):
  *  sign in → "Generate API key" (POST /agents) → OpenAI-compatible use with the key (OpenCode-style
  *  tools) → credits overview (/me + /agents, own keys only) → HBAR top-up with the real agent-client
  *  CLI (x402, a signed Hedera transfer) → bought credits spent first.
@@ -21,9 +21,9 @@ import { PrivateKey } from "@x402/hedera";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { createX402 } from "../src/x402.ts";
-import { loginOrCreate } from "../src/accounts.ts";
-import { issueToken } from "../src/auth.ts";
+import { createX402 } from "../src/payments/x402.ts";
+import { loginOrCreate } from "../src/accounts/accounts.ts";
+import { issueToken } from "../src/accounts/auth.ts";
 import { signerFromSeed } from "../src/events.ts";
 import { testDirectory } from "../test/helpers.ts";
 

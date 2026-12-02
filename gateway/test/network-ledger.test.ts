@@ -6,7 +6,7 @@ import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
 import { recordEvent, verifyEvent } from "../src/events.ts";
-import { flushOnce } from "../src/hcs.ts";
+import { flushOnce } from "../src/payments/hcs.ts";
 import { signer, testDirectory } from "./helpers.ts";
 
 const cfg = loadConfig({ DATABASE_PATH: ':memory:', POOL_COORDINATOR_URL: 'http://127.0.0.1:3001' });

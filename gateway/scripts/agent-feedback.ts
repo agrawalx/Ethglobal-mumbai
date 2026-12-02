@@ -4,8 +4,8 @@ import { canonicalJson, Receipt } from "@gpupool/shared";
 import { createPublicClient, createWalletClient, getAddress, http, keccak256, toBytes } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { hederaTestnet } from "viem/chains";
-import { privateKey } from "../src/payout-chain.ts";
-import { REPUTATION_ABI } from "../src/erc8004.ts";
+import { privateKey } from "../src/payments/payout-chain.ts";
+import { REPUTATION_ABI } from "../src/payments/erc8004.ts";
 
 const { values } = parseArgs({ options: { request: { type: "string" }, score: { type: "string", default: "100" }, broadcast: { type: "boolean", default: false } } });
 const e = process.env;

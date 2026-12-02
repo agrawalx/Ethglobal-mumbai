@@ -92,7 +92,7 @@ export function x402Price(paramsB: number, maxTokens: number) {
   return Number(maxTokens <= 512 ? tier.tier512 : tier.tier2048);
 }
 
-/* ── integer millicredits: the exact gateway rule (gateway/src/ledger.ts, shared/README "Units") ── */
+/* ── integer millicredits: the exact gateway rule (gateway/src/payments/ledger.ts, shared/README "Units") ── */
 const BPS = 10_000;
 
 /** cost_mc = floor(factor_milli × (out × 10000 + in × weight_bps) / 10000). */

@@ -1,4 +1,4 @@
-# Render blueprint for the GPU Pool gateway (docs/HANDOFF.md §8 "Render").
+# Render blueprint for the GPU Pool gateway (docs/engineering/handoff.md §8 "Render").
 # Secrets are NOT here: every `sync: false` key is entered in the Render dashboard (copy from your local gateway/.env).
 # One instance only: SQLite on the persistent disk and the in-memory pool queues allow a single process.
 services:

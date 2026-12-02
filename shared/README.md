@@ -29,8 +29,8 @@ Next.js needs `transpilePackages: ["@gpupool/shared"]` in `next.config`.
 **Units**
 - Credits: integer **millicredits** (`*_mc`, 1 credit = 1000 mc) in SQLite, HCS, and the API. No floats in the ledger.
 - Credit split: `nodes_share = floor(cost × 90%)`; each node gets `floor(nodes_share × layers_served / total_layers)`; burn = `floor(cost × 5%)`; reserve = cost − nodes − burn (reserve takes the rounding remainder). The parts sum exactly to the cost.
-- Cost: `cost_mc = floor(model_factor × (out + 0.2 × in) × 1000)` (integer form in `gateway/src/ledger.ts`). Hold: same formula with `max_tokens` and `in = ceil(chars of all messages / 4)`. Settle never charges more than the hold.
-- Self-request rule (confirmed): a node that serves its own owner's request gets 0; its share goes to the network reserve. One function: `paysNode` in `gateway/src/ledger.ts`.
+- Cost: `cost_mc = floor(model_factor × (out + 0.2 × in) × 1000)` (integer form in `gateway/src/payments/ledger.ts`). Hold: same formula with `max_tokens` and `in = ceil(chars of all messages / 4)`. Settle never charges more than the hold.
+- Self-request rule (confirmed): a node that serves its own owner's request gets 0; its share goes to the network reserve. One function: `paysNode` in `gateway/src/payments/ledger.ts`.
 - Route unknown (`route: null`, no valid layer map): every node share goes to reserve.
 - HBAR: tinybars as a decimal string (`amount_tinybar`). Inside the EVM, `msg.value` is tinybars.
 - Times: Unix milliseconds (`ts`), except JWT `iat`/`exp` (seconds).
@@ -83,7 +83,7 @@ Next.js needs `transpilePackages: ["@gpupool/shared"]` in `next.config`.
   `claim_tx`, and `swept`. All amounts and Solidity claim arguments remain tinybar decimal strings.
 - Provider totals use 80% per paid successful request with per-node layer floors. Missing/self/unknown
   shares and rounding remain in treasury. Multiple nodes with the same payout wallet aggregate to one leaf.
-- `gateway/src/merkle.ts` reproduces `contracts/test/fixtures/merkle-vector.json` exactly.
+- `gateway/src/payments/merkle.ts` reproduces `contracts/test/fixtures/merkle-vector.json` exactly.
 
 **Network and ledger APIs**
 - `NetworkResponse`: public Arkiv entities plus derived minimum pool reliability and active load.

@@ -6,12 +6,12 @@ import { Receipt, REQUEST_ID_HEADER, type ChatCompletionRequest } from "@gpupool
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import type { Completion } from "../src/chat.ts";
-import { continuationBody } from "../src/chat.ts";
-import { createStallTracker } from "../src/stall.ts";
+import type { Completion } from "../src/inference/chat.ts";
+import { continuationBody } from "../src/inference/chat.ts";
+import { createStallTracker } from "../src/inference/stall.ts";
 import { balance, signer, testAccount, TEST_JWT_SECRET, TEST_NODE, testDirectory } from "./helpers.ts";
 
-/** Post-MVP P5.1 stall detection and P5.2 failover (docs/POST_MVP_PLAN.md). */
+/** Post-MVP P5.1 stall detection and P5.2 failover (docs/architecture/spec.md). */
 const MODEL = "Qwen/Qwen3-14B-FP8";
 
 // ---------- scripted fake Parallax: one mode per incoming request ----------

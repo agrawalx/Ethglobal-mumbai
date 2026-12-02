@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinator-side pool bootstrap. See docs/POOL-KICKSTART.md before live use."""
+"""Coordinator-side pool bootstrap. See docs/guides/pool-kickstart.md before live use."""
 from __future__ import annotations
 
 import argparse

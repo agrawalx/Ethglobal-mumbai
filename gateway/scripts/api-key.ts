@@ -19,8 +19,8 @@ import { parseArgs } from "node:util";
 import { loadConfig } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { signerFromSeed } from "../src/events.ts";
-import { loginOrCreate } from "../src/accounts.ts";
-import { agentFromToken, agentRequests, createAgentKey, keyCredits, listAgentKeys, revokeAgentKey } from "../src/incentives.ts";
+import { loginOrCreate } from "../src/accounts/accounts.ts";
+import { agentFromToken, agentRequests, createAgentKey, keyCredits, listAgentKeys, revokeAgentKey } from "../src/payments/incentives.ts";
 
 const USAGE = "usage: api-key create (--dev <label> | --account <acc_id>) [--name <name>] [--cap <credits>] | list --account <acc_id> | credits <gpa_token|agt_id> | requests <agt_id> | revoke <agt_id>";
 

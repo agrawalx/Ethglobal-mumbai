@@ -5,8 +5,8 @@ import type { AddressInfo } from "node:net";
 import { decodeFunctionData, encodeFunctionResult, keccak256, parseTransaction, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { loadConfig } from "../src/config.ts";
-import { hederaSettlementChain, PAYOUT_ABI } from "../src/payout-chain.ts";
-import { ZERO_ROOT } from "../src/merkle.ts";
+import { hederaSettlementChain, PAYOUT_ABI } from "../src/payments/payout-chain.ts";
+import { ZERO_ROOT } from "../src/payments/merkle.ts";
 
 // Test-only keys and addresses, never used on a public network.
 const treasuryKey = `0x${"11".repeat(32)}` as Hex;

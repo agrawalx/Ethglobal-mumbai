@@ -9,13 +9,13 @@ import { ArkivAccountStats, ChatCompletionResponse, LedgerEventsResponse, MeResp
 import { openDb } from '../src/db.ts';
 import { loadConfig } from '../src/config.ts';
 import { createApp } from '../src/app.ts';
-import { createX402 } from '../src/x402.ts';
-import { registerMessage } from '../src/nodes.ts';
-import { flushOnce } from '../src/hcs.ts';
+import { createX402 } from '../src/payments/x402.ts';
+import { registerMessage } from '../src/providers/nodes.ts';
+import { flushOnce } from '../src/payments/hcs.ts';
 import { verifyEvent } from '../src/events.ts';
-import { startAccountStatsPublisher } from '../src/account-stats.ts';
-import { createSettlement } from '../src/settlement.ts';
-import { verifyPayoutProof } from '../src/merkle.ts';
+import { startAccountStatsPublisher } from '../src/accounts/account-stats.ts';
+import { createSettlement } from '../src/payments/settlement.ts';
+import { verifyPayoutProof } from '../src/payments/merkle.ts';
 import { signer, TEST_JWT_SECRET } from './helpers.ts';
 import { FakeChain } from './fake-settlement.ts';
 

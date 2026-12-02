@@ -6,9 +6,9 @@ import type { Hex } from "viem";
 import { LedgerEvent } from "@gpupool/shared";
 import { openDb, type Db } from "../src/db.ts";
 import { loadConfig } from "../src/config.ts";
-import { ZERO_ROOT } from "../src/merkle.ts";
-import { createSettlement, payoutsFor, type BundleStore, type Dispute, type EpochState } from "../src/settlement.ts";
-import { beeStore, checkBundle, fetchBundle } from "../src/swarm.ts";
+import { ZERO_ROOT } from "../src/payments/merkle.ts";
+import { createSettlement, payoutsFor, type BundleStore, type Dispute, type EpochState } from "../src/payments/settlement.ts";
+import { beeStore, checkBundle, fetchBundle } from "../src/payments/swarm.ts";
 import { legalGate } from "../src/legal.ts";
 import { FakeChain } from "./fake-settlement.ts";
 import { signer } from "./helpers.ts";
@@ -218,8 +218,8 @@ test("legal gate: only Hedera testnet; a counsel reference is logged but does no
 
 // ---------- disputes: corrected tree, clawback record ----------
 
-import { applyResolution, evidenceHash, planResolution } from "../src/dispute.ts";
-import { verifyPayoutProof } from "../src/merkle.ts";
+import { applyResolution, evidenceHash, planResolution } from "../src/payments/dispute.ts";
+import { verifyPayoutProof } from "../src/payments/merkle.ts";
 
 test("resolve plan: provider removed, new root/total/refund; applying stores proofs that verify and records epoch_resolved", async () => {
   const { db } = await posted();

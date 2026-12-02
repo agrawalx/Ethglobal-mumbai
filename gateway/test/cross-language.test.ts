@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { verifyMessage } from "viem";
 import { NodeHeartbeat } from "@gpupool/shared";
-import { registerMessage } from "../src/nodes.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
 
 // Signed in Python by the node agent (node-agent/tests/make_vector.py, public test key).
 const v = JSON.parse(readFileSync(new URL("../../node-agent/tests/fixtures/signature-vector.json", import.meta.url), "utf8"));

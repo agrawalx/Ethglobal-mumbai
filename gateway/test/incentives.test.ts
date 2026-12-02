@@ -7,15 +7,15 @@ import { AgentKeyCreateResponse, AgentKeyListResponse, LedgerEvent, MeResponse, 
 import { loadConfig, type Config } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { registerMessage } from "../src/nodes.ts";
-import { urlHash } from "../src/formation.ts";
-import { blameRoute } from "../src/billing.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
+import { urlHash } from "../src/providers/formation.ts";
+import { blameRoute } from "../src/payments/billing.ts";
 import {
   addReserve, ban, clawBack, collusionFlags, consumeEarned, creditEarned, credentialOf, expireEarned, nodeCap,
   payAvailability, recordPoolWait, reserveMc, runPenalties, unlockDue, upgradeCredential,
-} from "../src/incentives.ts";
-import type { Directory } from "../src/router.ts";
-import { countPool } from "../src/reliability.ts";
+} from "../src/payments/incentives.ts";
+import type { Directory } from "../src/providers/router.ts";
+import { countPool } from "../src/providers/reliability.ts";
 import { balance, signer, testAccount, TEST_JWT_SECRET } from "./helpers.ts";
 
 /** SPEC §16.3 incentives and reputation (src/incentives.ts, SPEC §8.8). */

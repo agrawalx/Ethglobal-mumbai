@@ -411,7 +411,7 @@ export const NodeHeartbeat = z.object({
   model: ModelId.nullable(),
   layers: LayerRange.nullable(),
   tok_s: z.number().nonnegative().nullable(),
-  // ---- post-MVP P5 (docs/POST_MVP_PLAN.md); null = not known ----
+  // ---- post-MVP P5 (docs/architecture/spec.md); null = not known ----
   /** Parallax (Lattica) peer ID of this node's current process. P5.4 admission, P5.8/P5.9 route mapping. */
   peer_id: z.string().min(1).max(128).nullable().default(null),
   /** Current LAN IPv4 of the node. P5.6: the agent restarts Parallax when it changes. */

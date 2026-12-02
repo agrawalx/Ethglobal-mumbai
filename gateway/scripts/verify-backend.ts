@@ -6,9 +6,9 @@ import { createPublicClient, http, parseEventLogs, type Hex } from 'viem';
 import { hederaTestnet } from 'viem/chains';
 import { ChatCompletionResponse, LedgerEventsResponse, MeResponse, ModelsResponse, NetworkResponse, PayoutsResponse, PoolStateResponse, Receipt, REQUEST_ID_HEADER, Usage } from '@gpupool/shared';
 import { loadNetworkConfig } from '../src/config.ts';
-import { PAYOUT_ABI } from '../src/payout-chain.ts';
-import { verifyPayoutProof } from '../src/merkle.ts';
-import { validLayerMap } from '../src/route.ts';
+import { PAYOUT_ABI } from '../src/payments/payout-chain.ts';
+import { verifyPayoutProof } from '../src/payments/merkle.ts';
+import { validLayerMap } from '../src/providers/route.ts';
 import { signerFromSeed, verifyEvent } from '../src/events.ts';
 
 const { values } = parseArgs({ options: {

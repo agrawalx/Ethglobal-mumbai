@@ -85,7 +85,7 @@ export const GpupoolConfig = z.object({
     probe_every_s: z.number().int().positive(),
   }),
   /**
-   * Post-MVP P5.1/P5.2 (docs/POST_MVP_PLAN.md): stream stall detection and gateway failover.
+   * Post-MVP P5.1/P5.2 (docs/architecture/spec.md): stream stall detection and gateway failover.
    * Stall limit after the first token = max(stall_min_ms, stall_p95_factor × p95 gap between
    * tokens of the pool). Before the first token: first_token_base_ms + ms_per_input_token × input.
    * continuation = resume a broken stream with the partial answer as the final assistant message

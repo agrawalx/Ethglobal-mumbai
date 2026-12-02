@@ -11,12 +11,12 @@ import { HeartbeatResponse, NetworkResponse, NODE_SIGNATURE_HEADER, PoolStateRes
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { registerMessage } from "../src/nodes.ts";
-import { readRouteLog } from "../src/pools.ts";
-import type { Directory } from "../src/router.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
+import { readRouteLog } from "../src/providers/pools.ts";
+import type { Directory } from "../src/providers/router.ts";
 import { signer, testAccount, TEST_JWT_SECRET } from "./helpers.ts";
 
-/** Post-MVP P5.4 / P5.5 / P5.7 / P5.8 / P5.9 gateway behaviour (docs/POST_MVP_PLAN.md). */
+/** Post-MVP P5.4 / P5.5 / P5.7 / P5.8 / P5.9 gateway behaviour (docs/architecture/spec.md). */
 const MODEL = "Qwen/Qwen3-14B-FP8";
 const POOL = "pool-p5";
 const K = [1, 2, 3].map((i) => privateKeyToAccount(`0x${String(i + 4).repeat(64)}` as `0x${string}`));

@@ -1,6 +1,6 @@
 import { contentText, type ChatCompletionRequest, type ChatMessage } from "@gpupool/shared";
-import { estimateInputTokens } from "./ledger.ts";
-import { compactTools } from "./tools.ts";
+import { estimateInputTokens } from "./payments/ledger.ts";
+import { compactTools } from "./inference/tools.ts";
 
 /**
  * Fit a request into the pool's context (prompt + answer ≤ context_length). Agent clients such as

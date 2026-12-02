@@ -6,9 +6,9 @@ import { canonicalJson, LedgerEvent, PayoutsResponse } from "@gpupool/shared";
 import { openDb } from "../src/db.ts";
 import { loadConfig } from "../src/config.ts";
 import { createApp } from "../src/app.ts";
-import { payoutLeaf, payoutTree, verifyPayoutProof, ZERO_ROOT } from "../src/merkle.ts";
-import { tinybarsToWeibars } from "../src/payout-chain.ts";
-import { createSettlement, payoutsFor, providerPayouts, type PaidRequest } from "../src/settlement.ts";
+import { payoutLeaf, payoutTree, verifyPayoutProof, ZERO_ROOT } from "../src/payments/merkle.ts";
+import { tinybarsToWeibars } from "../src/payments/payout-chain.ts";
+import { createSettlement, payoutsFor, providerPayouts, type PaidRequest } from "../src/payments/settlement.ts";
 import { signer } from "./helpers.ts";
 
 const A = `0x${"b1".repeat(20)}` as Hex;

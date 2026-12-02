@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createPoolQueue } from "../src/queue.ts";
+import { createPoolQueue } from "../src/inference/queue.ts";
 
 const signal = () => new AbortController().signal;
 

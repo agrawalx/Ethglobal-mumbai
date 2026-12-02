@@ -4,11 +4,11 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
-import { createRouter } from "../src/router.ts";
-import { createPoolQueue } from "../src/queue.ts";
+import { createRouter } from "../src/providers/router.ts";
+import { createPoolQueue } from "../src/inference/queue.ts";
 import { signer } from "./helpers.ts";
 import { testDirectory } from "./helpers.ts";
-import { challengeForHeartbeat, challengeResultHash, expectedCapabilityOutputHash, recordChallengeReply, requestAppeal, runAppealOnce, runCanaryOnce, runVerificationOnce, sampleProbability, verificationForAccount } from "../src/verification.ts";
+import { challengeForHeartbeat, challengeResultHash, expectedCapabilityOutputHash, recordChallengeReply, requestAppeal, runAppealOnce, runCanaryOnce, runVerificationOnce, sampleProbability, verificationForAccount } from "../src/inference/verification.ts";
 
 const node = `0x${"a".repeat(40)}`;
 const route = JSON.stringify([{ node_id: node, layers: [0, 40] }]);

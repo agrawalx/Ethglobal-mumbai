@@ -1,6 +1,6 @@
 # agent-client (C9, TypeScript)
 
-AI agent that pays each request with x402 (HBAR, Hedera testnet), with a budget cap. Prints HashScan links. Spec: `docs/SPEC.md` §13.
+AI agent that pays each request with x402 (HBAR, Hedera testnet), with a budget cap. Prints HashScan links. Spec: `docs/architecture/spec.md` §13.
 
 ```bash
 cp .env.example .env     # GATEWAY_URL, AGENT_ACCOUNT_ID, AGENT_PRIVATE_KEY (ECDSA), AGENT_BUDGET_HBAR

@@ -1,7 +1,7 @@
 # node-agent (C2, Python 3.12, uv)
 
 Node key, registration link, heartbeat to the gateway, Arkiv `gpupool.node` listing (extend every 30 s),
-coordinator `gpupool.pool` listing, start/stop. Spec: `docs/SPEC.md` §4, §5.5, §11.
+coordinator `gpupool.pool` listing, start/stop. Spec: `docs/architecture/spec.md` §4, §5.5, §11.
 
 ```bash
 cd node-agent && cp .env.example .env && uv sync
@@ -33,7 +33,7 @@ node `0x4f24a8795047c2bb0d0c542780dc1d91f7f8cdc1` reported layers [29, 40) from 
 `0xb3682573388a9e8c0a1f254087cd8a3d7ad17e6f12482c5f94c77f0536795044` (tx from the pool key, status `loading`: one node of three → no valid map).
 After `stop --keep-parallax` the node listing was gone from `list-nodes` after the 120 s expiry.
 
-## Post-MVP P5 (docs/POST_MVP_PLAN.md, SPEC §4.3)
+## Post-MVP P5 (docs/architecture/spec.md, SPEC §4.3)
 
 | What | How |
 |---|---|

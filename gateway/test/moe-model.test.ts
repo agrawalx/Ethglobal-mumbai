@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadConfig } from "../src/config.ts";
-import { costMc, splitCost } from "../src/ledger.ts";
+import { costMc, splitCost } from "../src/payments/ledger.ts";
 
 const cfg = loadConfig({ POOL_COORDINATOR_URL: "http://127.0.0.1:1", DATABASE_PATH: ":memory:" });
 const ID = "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8";

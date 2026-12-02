@@ -14,10 +14,10 @@ import { canonicalJson, LedgerEvent, NODE_SIGNATURE_HEADER, Receipt, REQUEST_ID_
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { registerMessage } from "../src/nodes.ts";
-import { urlHash } from "../src/formation.ts";
-import { HASH_SALT_HEADER, open, promptHashOf, readTranscript, saltedHash, seal, tlsOptions } from "../src/privacy.ts";
-import type { Directory } from "../src/router.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
+import { urlHash } from "../src/providers/formation.ts";
+import { HASH_SALT_HEADER, open, promptHashOf, readTranscript, saltedHash, seal, tlsOptions } from "../src/inference/privacy.ts";
+import type { Directory } from "../src/providers/router.ts";
 import { signer, testAccount, TEST_JWT_SECRET } from "./helpers.ts";
 
 /** Privacy (src/privacy.ts, SPEC §5.6). */

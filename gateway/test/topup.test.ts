@@ -4,9 +4,9 @@ import { CreditTopupResponse, KeyCreditsResponse, LedgerEvent, Receipt } from "@
 import { loadConfig } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { costMc, tryHoldForKey } from "../src/ledger.ts";
-import { createAgentKey, creditTopup, topupMc } from "../src/incentives.ts";
-import type { X402 } from "../src/x402.ts";
+import { costMc, tryHoldForKey } from "../src/payments/ledger.ts";
+import { createAgentKey, creditTopup, topupMc } from "../src/payments/incentives.ts";
+import type { X402 } from "../src/payments/x402.ts";
 import { balance, signer, testAccount, testDirectory, TEST_JWT_SECRET } from "./helpers.ts";
 
 const cfg = loadConfig({ DATABASE_PATH: ":memory:", POOL_COORDINATOR_URL: "http://127.0.0.1:3001", JWT_SECRET: TEST_JWT_SECRET });

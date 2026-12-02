@@ -7,8 +7,8 @@ import { ChatCompletionResponse, type ChatCompletionRequest } from "@gpupool/sha
 import { loadConfig, type Config } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { costMc } from "../src/ledger.ts";
-import { compactTools, emulatedMessages, parseCall, splitAnswer, ToolCallParser, usesTools } from "../src/tools.ts";
+import { costMc } from "../src/payments/ledger.ts";
+import { compactTools, emulatedMessages, parseCall, splitAnswer, ToolCallParser, usesTools } from "../src/inference/tools.ts";
 import { balance, signer, testAccount, TEST_JWT_SECRET, testDirectory } from "./helpers.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";
@@ -313,7 +313,7 @@ test("API key: a wrong key is 401 (never falls through to x402); a capped key st
 });
 
 test("toolStream: an upstream that never sends finish_reason still closes a tool turn with \"tool_calls\", once, before usage", async () => {
-  const { toolStream } = await import("../src/tools.ts");
+  const { toolStream } = await import("../src/inference/tools.ts");
   const sse = (o: unknown) => `data: ${JSON.stringify(o)}\n\n`;
   const read = async (body: string) => new Response(toolStream(new Response(body).body!)).text();
   const events = (t: string) => t.split("\n\n").filter((e) => e.startsWith("data: {")).map((e) => JSON.parse(e.slice(6)));
@@ -335,7 +335,7 @@ test("toolStream: an upstream that never sends finish_reason still closes a tool
 });
 
 test("toolStream: final text after a tool result closes once before usage; length is preserved", async () => {
-  const { toolStream } = await import("../src/tools.ts");
+  const { toolStream } = await import("../src/inference/tools.ts");
   const sse = (o: unknown) => `data: ${JSON.stringify(o)}\n\n`;
   const usage = { prompt_tokens: 20, completion_tokens: 4, total_tokens: 24 };
   for (const reason of [undefined, "length"]) {
@@ -346,12 +346,12 @@ test("toolStream: final text after a tool result closes once before usage; lengt
     assert.deepEqual(events.flatMap(e => e.choices.map((c: any) => c.finish_reason).filter(Boolean)), [reason ?? "stop"]);
     assert.ok(events.findIndex(e => e.choices[0]?.finish_reason) < events.findIndex(e => e.usage));
   }
-  const out = (await import("../src/tools.ts")).rewriteCompletion({ choices: [{ message: { content: "Done." } }] });
+  const out = (await import("../src/inference/tools.ts")).rewriteCompletion({ choices: [{ message: { content: "Done." } }] });
   assert.equal(out.choices[0].finish_reason, "stop");
 });
 
 test("toolStream: errors and truncated streams never flush a held call as successful", async () => {
-  const { toolStream } = await import("../src/tools.ts");
+  const { toolStream } = await import("../src/inference/tools.ts");
   const held = 'data: '+JSON.stringify({ choices: [{ delta: { content: '<tool_call>{"name":"read","arguments":{}}' } }] })+'\n\n';
   for (const suffix of ["", 'data: {"error":{"code":"pool_error","message":"stalled"}}\n\n']) {
     const out = await new Response(toolStream(new Response(held + suffix).body!)).text();

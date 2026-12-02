@@ -1,4 +1,4 @@
-"""Runtime hooks for Parallax (post-MVP P5.3, P5.4, P5.8; docs/POST_MVP_PLAN.md).
+"""Runtime hooks for Parallax (post-MVP P5.3, P5.4, P5.8; docs/architecture/spec.md).
 
 Parallax stays an installed dependency (CLAUDE.md §3). These patches apply after Parallax imports
 its modules. They target Parallax commit 162354a; test_hooks.py checks the patched functions

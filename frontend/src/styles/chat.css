@@ -161,38 +161,6 @@
   border-color: color-mix(in srgb, var(--node) 80%, transparent);
 }
 
-/* meter */
-.tok-meter {
-  display: grid;
-  gap: 8px;
-}
-.tok-meter svg {
-  width: 100%;
-  max-width: 220px;
-  justify-self: center;
-}
-.tok-track,
-.tok-fill {
-  fill: none;
-  stroke-width: 9;
-  stroke-linecap: round;
-}
-.tok-track {
-  stroke: #ffffff12;
-}
-.tok-fill {
-  stroke: var(--blue);
-  transition: stroke-dasharray 0.3s ease-out;
-}
-.tok-value {
-  fill: var(--text);
-  font: 18px var(--display);
-}
-.tok-unit {
-  fill: var(--muted);
-  font: 7px var(--display);
-}
-
 /* conversation */
 .chat-pane {
   display: grid;

@@ -1,7 +1,20 @@
 # gateway (C3-C6, TypeScript)
 
 OpenAI-compatible API, World login, x402, credit ledger (SQLite), HCS writer, node registry/heartbeats.
-Spec: `docs/SPEC.md` §5-10. Node 24 + Hono + `better-sqlite3` (WAL).
+Spec: `docs/architecture/spec.md` §5-10. Node 24 + Hono + `better-sqlite3` (WAL).
+
+## Source layout
+
+Start with [src/main.ts](src/main.ts) for startup and background workers or [src/app.ts](src/app.ts) for HTTP routes.
+
+| Directory | Responsibilities |
+| --- | --- |
+| [accounts](src/accounts/) | World ID login, sessions, account statistics and request budgets |
+| [inference](src/inference/) | Model requests, streaming, queueing, tool calls and verification |
+| [providers](src/providers/) | Provider onboarding, relay connections, heartbeats and pool selection |
+| [payments](src/payments/) | Credit accounting, x402, HCS and on-chain payout settlement |
+
+## Run locally
 
 ```bash
 cp .env.example .env
@@ -16,7 +29,7 @@ node src/verify-event.ts <seq> <gateway_pubkey>       # anyone: check one HCS me
 
 | Endpoint | Auth | Notes |
 |---|---|---|
-| `POST /v1/chat/completions` | session **or** x402 | Bearer present → must be valid (else 401). Session: hold → forward → settle from `usage` (`src/billing.ts`, `src/ledger.ts`). No Bearer: x402 (`src/x402.ts`). |
+| `POST /v1/chat/completions` | session **or** x402 | Bearer present → must be valid (else 401). Session: hold → forward → settle from `usage` (`src/payments/billing.ts`, `src/payments/ledger.ts`). No Bearer: x402 (`src/payments/x402.ts`). |
 | `POST /auth/world/rp-signature` | none | `RpSignatureResponse` (IDKit v4 RP signature). |
 | `POST /auth/world/verify` | none | IDKit result forwarded unchanged → `WorldVerifyResponse` (JWT HS256, 24 h). |
 | `GET /me` | session | `MeResponse`. |
@@ -37,12 +50,12 @@ Errors: shared shape. 401 unauthorized, 402 only x402, **403 `insufficient_credi
 - Settle (one transaction): cost from `usage`, capped at the hold; starter first, then earned; split 90/5/5 by layers; **self-request rule** (`paysNode`): the requester's own node gets 0, the share goes to reserve; route unknown → all node shares to reserve. `request_settled` event, `requests` row, `transcripts` (7 days).
 - Failed request: hold released, cost 0, `node_reliability.requests_routed` +1 without `requests_ok` (client abort: no penalty). No event.
 - Starter expiry job: every 60 s, `credits_expired` event.
-- Route (SPEC §5.5, `src/route.ts`): latest fresh heartbeats of the pool's nodes; valid only if they cover `[0, num_layers)` exactly once.
+- Route (SPEC §5.5, `src/providers/route.ts`): latest fresh heartbeats of the pool's nodes; valid only if they cover `[0, num_layers)` exactly once.
 - Reliability: persisted rolling request and heartbeat observations; see "Reliability and priority" below.
 
 ## HCS (step 2.3)
 
-Events are signed (ed25519, `GATEWAY_SIGNING_KEY` seed) and inserted into `ledger_events` in the same transaction as the balance change. `src/hcs.ts` submits unsent rows in id order every second (back-off up to 30 s on failure; restart-safe) and fills `ledger_events.hcs_seq` and `requests.hcs_seq`. Requests never wait for HCS.
+Events are signed (ed25519, `GATEWAY_SIGNING_KEY` seed) and inserted into `ledger_events` in the same transaction as the balance change. `src/payments/hcs.ts` submits unsent rows in id order every second (back-off up to 30 s on failure; restart-safe) and fills `ledger_events.hcs_seq` and `requests.hcs_seq`. Requests never wait for HCS.
 Gateway public key: `0x9750f108f4273406aa7498086fc73b404633e5750d9f1d3dacfd95c1cc58c508`. Topic `0.0.11332608`: https://hashscan.io/testnet/topic/0.0.11332608
 Live (6 Nov): seq 1 `account_created` for `acc_hcslivecheck23` (synthetic live-check event, no such account: ignore it when rebuilding), seq 2-3 `x402_payment`, seq 4-5 dev account `account_created` + `starter_grant`, seq 6 `payout_address_set` (local test DB, placeholder address), seq 7 `request_settled`; seq 1-7 all `schema: valid, signature: valid` with `verify-event.ts`.
 
@@ -71,7 +84,7 @@ Unverified: that Parallax honours `stream_options.include_usage` (if not, stream
 
 ## Arkiv routing (step 3.1)
 
-`src/router.ts` reads the Arkiv model catalog and ready pool listings with `@gpupool/arkiv`.
+`src/providers/router.ts` reads the Arkiv model catalog and ready pool listings with `@gpupool/arkiv`.
 Set `ARKIV_RPC_URL`, `ARKIV_CHAIN_ID`, and optionally `ARKIV_ACCESS_KEY` in `gateway/.env`.
 Reads need no wallet or private key. Seed the model catalog with the Arkiv CLI before discovery.
 
@@ -89,7 +102,7 @@ Arkiv read failures return 503 for both paths. There is no fallback to Parallax 
 
 ## Reliability and priority (step 3.2)
 
-`src/reliability.ts`: score = 0.7 × request success rate + 0.3 × online heartbeat rate,
+`src/providers/reliability.ts`: score = 0.7 × request success rate + 0.3 × online heartbeat rate,
 using persisted observations from the last seven days. Missing rates use 0.8. Every node on a failed
 route gets a failed outcome; client cancellation before completion and unknown routes add no outcome.
 No credits are deducted for reliability. Online heartbeat samples count once per registration-aligned
@@ -99,7 +112,7 @@ The existing heartbeat response feeds the score to each node's Arkiv listing (no
 Credit completion commits balances, the ledger event, transcript, and reliability outcome in one
 transaction. A persistence failure rolls back settlement and releases the hold and pool slot.
 
-`src/queue.ts`: one active inference per pool. Waiting requests use descending contribution ratio,
+`src/inference/queue.ts`: one active inference per pool. Waiting requests use descending contribution ratio,
 x402 = 1, equal ratios FIFO. Waiting does not hold credits or charge x402. Disconnected waiters are
 removed. Pool readiness and the layer map are checked again at admission. Completion, failure, stream
 cancel, and rejected payment preparation release the slot. Queue state is in memory.
@@ -109,10 +122,10 @@ databases must be recreated before startup; no files are deleted automatically. 
 
 ## Stall detection and failover (post-MVP P5.1/P5.2)
 
-`src/stall.ts` keeps the gaps between content chunks of each pool in memory and gives two limits:
+`src/inference/stall.ts` keeps the gaps between content chunks of each pool in memory and gives two limits:
 first token (`first_token_base_ms` + `first_token_ms_per_input_token` × input) and next token
 (max of `stall_min_ms` and `stall_p95_factor` × p95 gap). Values: `shared/config` `resilience`.
-`src/chat.ts` forwards whole SSE events (never an upstream error event; `[DONE]` once at the end).
+`src/inference/chat.ts` forwards whole SSE events (never an upstream error event; `[DONE]` once at the end).
 On a stall, an error event, or an end without `usage`, it calls the billing failover hook once
 (`max_failovers`): before any token the retry starts again; after tokens it continues the partial
 answer (`continue_final_message`). The client sees `: failover` and one stream. The user pays the
@@ -124,7 +137,7 @@ only before the first token).
 
 ## Pool checks (post-MVP P5.4, P5.5, P5.7, P5.8, P5.9)
 
-`src/pools.ts`, fed by the signed heartbeats (`src/nodes.ts`) and the `pool/hooks` files on this host:
+`src/providers/pools.ts`, fed by the signed heartbeats (`src/providers/nodes.ts`) and the `pool/hooks` files on this host:
 - **Restart orders (P5.5):** a node whose layers change while online → `pools.restart_id + 1`
   (cool-down `restart_cooldown_s`). Heartbeat responses carry `restart_id`; the pool counts as
   restarting (router skips it, `/pools` says `loading`) until every member sends `restart_ack`,
@@ -142,7 +155,7 @@ Tests: `test/failover.test.ts`, `test/p5.test.ts`.
 
 ## Epoch settlement and provider payouts (step 3.3)
 
-`src/settlement.ts` runs every 10 seconds when `PAYOUT_CONTRACT_ADDRESS` is set. It closes completed
+`src/payments/settlement.ts` runs every 10 seconds when `PAYOUT_CONTRACT_ADDRESS` is set. It closes completed
 `EPOCH_SECONDS` periods (default 600), defers periods with in-flight x402 requests, and calculates
 80% provider shares per successful request using BigInt tinybars and per-node layer floors. Rounding,
 self shares, missing payout addresses, unknown routes, and paid-but-failed requests stay in treasury.
@@ -204,7 +217,7 @@ HCS sequence numbers. Pending events have `hcs_seq: null`; the async HCS writer 
 Results are newest event ID first. Invalid/non-integer/duplicate limits or values outside 1–100
 return 400. Both APIs are public and use the shared response schemas.
 
-With `ARKIV_PRIVATE_KEY` configured, `src/account-stats.ts` publishes one background batch at
+With `ARKIV_PRIVATE_KEY` configured, `src/accounts/account-stats.ts` publishes one background batch at
 startup and every ten minutes (`shared/config` `arkiv_account_stats_update_s=600`). It uses the
 existing owner-scoped Arkiv upsert helper and one-day TTL. Batches do not overlap; individual
 failures are logged and retried at the next scheduled batch. HTTP handlers never trigger or await
@@ -246,23 +259,23 @@ path. Skipped live inference and claims are explicitly reported as unverified.
 
 ## SPEC §16.1 pools (SPEC §3.5)
 
-`src/formation.ts`: per-pool coordinator URLs (`POOL_COORDINATORS`, `POOL_COORDINATORS_FILE`),
+`src/providers/formation.ts`: per-pool coordinator URLs (`POOL_COORDINATORS`, `POOL_COORDINATORS_FILE`),
 listing-writer election (`pools.writer_node`), automatic formation from `auto` nodes (`node_rtt`,
-`GET /pools/plan`, loopback only), private DHT prefixes. `src/queue.ts`: `router.max_concurrent_per_pool`
-slots. `src/router.ts`: `x-gpupool-privacy: trusted-ends` (+ `TRUSTED_ACCOUNTS`). Current schema version 10.
+`GET /pools/plan`, loopback only), private DHT prefixes. `src/inference/queue.ts`: `router.max_concurrent_per_pool`
+slots. `src/providers/router.ts`: `x-gpupool-privacy: trusted-ends` (+ `TRUSTED_ACCOUNTS`). Current schema version 10.
 Tests: `test/s16.test.ts`.
 
 ## Privacy (SPEC §5.6, no Parallax change)
 
-`src/privacy.ts`: `x-gpupool-privacy: trusted-ends | trusted-all` routing (router), no transcript for
+`src/inference/privacy.ts`: `x-gpupool-privacy: trusted-ends | trusted-all` routing (router), no transcript for
 privacy requests, AES-256-GCM transcripts (`TRANSCRIPT_KEY`; read only via `readTranscript`), salted
 `prompt_hash`/`resp_hash` (salt in `requests.hash_salt`, sent to the requester as `x-gpupool-hash-salt`),
 HTTPS (`TLS_CERT_FILE`, `TLS_KEY_FILE`). Current schema version 10 (`requests.hash_salt`, `requests.privacy`).
-Demo with real values: `pnpm demo:privacy`. Tests: `test/privacy.test.ts`.
+Tests: `test/privacy.test.ts`.
 
 ## SPEC §16.2 output verification
 
-`src/verification.ts` queues a configurable sample of successful requests and sends the stored
+`src/inference/verification.ts` queues a configurable sample of successful requests and sends the stored
 prompt, answer, model, seed, sampling settings, and route to `VERIFIER_URL` at `POST /v1/verify`.
 The trusted reference service returns `{score, threshold, reference_hash}`. The gateway derives
 `pass` or `flag` from that threshold, records the result in SQLite, updates route-node risk estimates,
@@ -300,7 +313,7 @@ Schema version is 10; use a fresh development database after this change.
 
 ## Incentives (SPEC §8.8, §16.3)
 
-`src/incentives.ts`: vesting lots, expiry, fraud penalties and bans (from 16.2 final verdicts), node cap,
+`src/payments/incentives.ts`: vesting lots, expiry, fraud penalties and bans (from 16.2 final verdicts), node cap,
 Passport tier, collusion flags, availability rewards, agent keys. Once-a-minute worker in `main.ts`.
 Endpoints: `/agents`, `/incentives/flags` (loopback). Headers: `x-gpupool-pool`, `x-gpupool-min-reliability`.
-Schema version 10. Demo: `pnpm demo:incentives`. Tests: `test/incentives.test.ts`.
+Schema version 10. Tests: `test/incentives.test.ts`.

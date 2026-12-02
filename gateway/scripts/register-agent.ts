@@ -3,8 +3,8 @@ import { parseArgs } from "node:util";
 import { createPublicClient, createWalletClient, getAddress, http, parseEventLogs } from "viem";
 import { hederaTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
-import { IDENTITY_ABI } from "../src/erc8004.ts";
-import { privateKey } from "../src/payout-chain.ts";
+import { IDENTITY_ABI } from "../src/payments/erc8004.ts";
+import { privateKey } from "../src/payments/payout-chain.ts";
 
 const { values } = parseArgs({ options: { broadcast: { type: "boolean", default: false } } });
 const e = process.env;

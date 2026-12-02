@@ -34,7 +34,7 @@ class Config:
     heartbeat_seconds: int
     arkiv_extend_seconds: int
     parallax_node_log: Path
-    # ---- post-MVP P5 (docs/POST_MVP_PLAN.md) ----
+    # ---- post-MVP P5 (docs/architecture/spec.md) ----
     pool_dir: Path
     node_env: Path
     peer_id_file: Path

@@ -7,13 +7,13 @@ import { HeartbeatResponse, NODE_SIGNATURE_HEADER } from "@gpupool/shared";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { registerMessage } from "../src/nodes.ts";
-import { createPoolQueue } from "../src/queue.ts";
-import { dhtPrefix, poolPlan, urlHash } from "../src/formation.ts";
-import type { Directory } from "../src/router.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
+import { createPoolQueue } from "../src/inference/queue.ts";
+import { dhtPrefix, poolPlan, urlHash } from "../src/providers/formation.ts";
+import type { Directory } from "../src/providers/router.ts";
 import { signer, testAccount, TEST_JWT_SECRET } from "./helpers.ts";
 
-/** SPEC §16.1 items built on the MVP model (docs/SECTION16_REPORT.md). */
+/** SPEC §16.1 items built on the MVP model (docs/architecture/spec.md). */
 const MODEL = "Qwen/Qwen3-14B-FP8";
 const K = [1, 2, 3, 4].map((i) => privateKeyToAccount(`0x${String(i + 5).repeat(64)}` as `0x${string}`));
 const id = (i: number) => K[i]!.address.toLowerCase() as `0x${string}`;

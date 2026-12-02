@@ -7,7 +7,7 @@ import { ErrorResponse, MeResponse, RpSignatureResponse, WorldVerifyResponse } f
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import type { WorldFetch } from "../src/world.ts";
+import type { WorldFetch } from "../src/accounts/world.ts";
 import { signer, TEST_JWT_SECRET } from "./helpers.ts";
 
 const RP_KEY = `0x${"ab".repeat(32)}`; // test key, not real

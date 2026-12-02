@@ -5,8 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
-import { countRouted, recordHeartbeat, refreshReliability } from "../src/reliability.ts";
-import { me } from "../src/accounts.ts";
+import { countRouted, recordHeartbeat, refreshReliability } from "../src/providers/reliability.ts";
+import { me } from "../src/accounts/accounts.ts";
 
 const NODE = "0x" + "1".repeat(40);
 const START = 1_800_000_000_000;

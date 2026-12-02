@@ -8,8 +8,8 @@ import { ErrorResponse, HeartbeatResponse, LedgerEvent, MeResponse, NODE_SIGNATU
 import { loadConfig } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { registerMessage } from "../src/nodes.ts";
-import { validLayerMap } from "../src/route.ts";
+import { registerMessage } from "../src/providers/nodes.ts";
+import { validLayerMap } from "../src/providers/route.ts";
 import { balance, signer, testAccount, TEST_JWT_SECRET, testDirectory } from "./helpers.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";

@@ -37,7 +37,7 @@ net_flags() {
     --announce-maddrs "/ip4/$LAN_IP/tcp/$TCP_PORT" "/ip4/$LAN_IP/udp/$UDP_PORT/quic-v1")
 }
 
-# Post-MVP P5 runtime hooks (pool/hooks, docs/POST_MVP_PLAN.md): every Parallax Python process
+# Post-MVP P5 runtime hooks (pool/hooks, docs/architecture/spec.md): every Parallax Python process
 # imports pool/hooks/sitecustomize.py, which patches Parallax after import (never a fork).
 # HOOKS=0 in the env file turns them off.
 use_hooks() {

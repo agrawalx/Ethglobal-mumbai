@@ -7,6 +7,22 @@ Connecting those machines is only half the problem: an open network also needs i
 
 [Live app](https://gpupool-ethglobal.vercel.app) · [API keys](https://gpupool-ethglobal.vercel.app/keys) · [Architecture board](https://www.tldraw.com/f/Kq9M9uby0mhMJEGD5rgsq)
 
+## Repository map
+
+| If you are working on… | Start here |
+| --- | --- |
+| The web app and provider onboarding UI | [frontend](frontend/README.md) |
+| API requests, routing, identity and payments | [gateway](gateway/README.md) |
+| Starting a pool and joining machines | [pool](pool/README.md) |
+| Node registration and signed heartbeats | [node-agent](node-agent/README.md) |
+| Directory listings and the model catalog | [Arkiv schemas](arkiv/schema.md) |
+| Shared API types, configuration and example payloads | [shared](shared/README.md) |
+| On-chain payout contracts | [contracts](contracts/README.md) |
+| A client that pays for inference | [agent-client](agent-client/README.md) |
+| Benchmarks and operator tools | [gateway scripts](gateway/scripts/) |
+
+For setup guides, architecture and research, see the [documentation index](docs/README.md).
+
 ## Our approach
 
 The **gateway chooses a pool; Parallax chooses its GPU stages**. Model layers stay on the workers, which exchange hidden states over Ethernet. A scoped outbound relay connects each private coordinator to the central gateway. Marketplace signing and payment keys stay central.
@@ -55,13 +71,13 @@ curl "$GPUPOOL_BASE_URL/v1/chat/completions" \
   -d '{"model":"Qwen/Qwen3-14B-FP8","messages":[{"role":"user","content":"Explain GPU pooling briefly."}],"max_tokens":128,"stream":true}'
 ```
 
-Available models: `GET /v1/models`. For **OpenCode**, copy the configuration from Keys into your project’s `opencode.json`, then run `opencode`. See the [OpenCode guide](docs/OPENCODE.md) for configuration and context limits. Requests require a ready pool and spend credits; x402 payments use Hedera testnet.
+Available models: `GET /v1/models`. For **OpenCode**, copy the configuration from Keys into your project’s `opencode.json`, then run `opencode`. See the [OpenCode guide](docs/guides/opencode.md) for configuration and context limits. Requests require a ready pool and spend credits; x402 payments use Hedera testnet.
 
 ### Contribute a laptop
 
 Open [Become a provider](https://gpupool-ethglobal.vercel.app/getting-started). Choose **Create Pool** or **Join Pool ID**, log in with World ID, and enter your payout address. The coordinator approves members; each owner runs the generated one-command helper locally.
 
-The helpers discover Ethernet IPs, prepare dependencies, download each model format once on the coordinator, transfer and verify caches, and synchronize node startup. Keep the helper running; progress appears on the frontend. Supported hosts need Python 3.10+, Git, Apple developer tools or working NVIDIA drivers, and owner-approved network access. Details: [provider onboarding](docs/PROVIDER-ONBOARDING.md).
+The helpers discover Ethernet IPs, prepare dependencies, download each model format once on the coordinator, transfer and verify caches, and synchronize node startup. Keep the helper running; progress appears on the frontend. Supported hosts need Python 3.10+, Git, Apple developer tools or working NVIDIA drivers, and owner-approved network access. Details: [provider onboarding](docs/guides/provider-onboarding.md).
 
 ### Run your own gateway and frontend
 
@@ -84,39 +100,4 @@ pnpm --filter @gpupool/gateway start   # localhost:8080
 pnpm --dir frontend dev              # localhost:5173
 ```
 
-Use trusted HTTPS for World phone login and remote helpers. Then onboard a pool through the frontend; starting the web services alone does not create inference capacity. See [gateway configuration](gateway/README.md), [pool bootstrap](docs/POOL-KICKSTART.md) and the [live runbook](docs/LIVE-DEMO-RUNBOOK.md).
-
-## What challenged us
-
-- **Mixed hardware:** NVIDIA FP8 and Apple MLX need different model snapshots but must serve the same layer pipeline.
-- **Mac memory pressure:** oversized KV caches caused swapping and stalls. Bounded caches and a 4K sequence limit made the tested pool usable.
-- **Pool lifecycle:** stale peers, orphaned processes and untimed joins broke placement. Process-group cleanup, runtime hooks and synchronized starts helped recovery.
-- **Agent compatibility:** tool schemas, small context windows and missing stream finish markers made OpenCode harder than ordinary chat. The adapter must preserve tool turns and completion semantics.
-- **Accounting across services:** inference, HCS and chain settlement finish at different times. Atomic local transactions, durable retries and explicit pending receipts keep those states separate.
-
-## What’s next
-
-- Redesign and calibrate **output verification**; it is currently disabled.
-- Improve recovery from failed pipeline stages and reduce coordinated restarts.
-- Tune batching, context capacity and model placement across more hardware, including MoE models.
-- Test WAN pools and make installation and network diagnostics easier.
-- Batch provider claims to reduce gas overhead; harden the system before considering mainnet payments.
-
-For implementation details, see the [specification](docs/SPEC.md) and [engineering handoff](docs/HANDOFF.md).
-
-## Sponsor tracks
-
-**Arkiv**
-- Catalog writer: `0xfeb19eb223236427a31b2d909851025abc55db1b` (Rabdi, chain 7794095)
-- Docs: [why-arkiv.md](arkiv/why-arkiv.md) · [how-you-use-arkiv.md](arkiv/how-you-use-arkiv.md) · [schema.md](arkiv/schema.md) · [friction.md](arkiv/friction.md) · [reach.md](arkiv/reach.md) · [arkiv/](arkiv/)
-- Query: `cd arkiv && node --env-file=.env src/cli.ts list-models`
-
-**Hedera x402**
-- Payments: [`0.0.9185802@1794018731.489265813`](https://hashscan.io/testnet/transaction/0.0.9185802-1794018731-489265813) · [`0.0.9185802@1794016459.379155319`](https://hashscan.io/testnet/transaction/0.0.9185802-1794016459-379155319) · top-up [`0.0.9185802@1794011853.698529921`](https://hashscan.io/testnet/transaction/0.0.9185802-1794011853-698529921)
-- Agent `0.0.11332604` → treasury `0.0.11331600`; facilitator `0.0.9185802`
-- HCS topic: [`0.0.11332608`](https://hashscan.io/testnet/topic/0.0.11332608) · EpochPayout: `0x22aafc9cbdafd4e5a7e7eae47b27cad48ad8b82c`
-- Docs: [Hedera qualification requirements](docs/HEDERA_QUALIFICATION_REQUIREMENTS.md) · [gateway/README.md](gateway/README.md#x402-step-24)
-
-**World ID**
-- `WORLD_APP_ID=app_3defa81f175967a96109b1a628927bb6` · `WORLD_RP_ID=rp_831104fa5fd04dd5` · `WORLD_ACTION=gpupool-account` · `WORLD_ENVIRONMENT=staging`
-- Docs: [WORLD_IDKIT_SUBMISSION.md](docs/WORLD_IDKIT_SUBMISSION.md)
+Use trusted HTTPS for World phone login and remote helpers. Then onboard a pool through the frontend; starting the web services alone does not create inference capacity. See [gateway configuration](gateway/README.md), [pool bootstrap](docs/guides/pool-kickstart.md) and the [live runbook](docs/guides/live-demo-runbook.md).

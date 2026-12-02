@@ -2,12 +2,11 @@
 
 ## 0. Read first
 
-1. `docs/HANDOFF.md`: context, what is already proven, environment, implementation plan, env keys.
-2. `docs/SPEC.md`: MVP specification. **Source of truth for behaviour.**
-3. `docs/PROPOSAL.md`: the pitch. Read it to understand why, not what to build.
-4. `docs/research/`: background only. It is **not** a requirement.
+1. `docs/engineering/handoff.md`: context, what is already proven, environment, implementation plan, env keys.
+2. `docs/architecture/spec.md`: MVP specification. **Source of truth for behaviour.**
+3. `docs/research/`: background only. It is **not** a requirement.
 
-If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wrong, stop and ask. Do not guess.
+If these documents conflict, `docs/architecture/spec.md` wins. If the spec is unclear or wrong, stop and ask. Do not guess.
 
 ---
 
@@ -25,13 +24,13 @@ If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wron
 
 ## 2. Scope rules (do not steer away)
 
-1. **The MVP (`docs/SPEC.md` §1–§15) is complete.** The team also built most post-MVP items in `docs/SPEC.md` §16 on purpose (user decision, 6 Nov 2026). §16 gives the status of each item.
-2. **Output verification (§16.2) is disabled** (`VERIFICATION_ENABLED=false`) and will be designed again later. Do not turn it on, extend it, or build on its draft code (`gateway/src/verification.ts`) unless the user asks.
+1. **The MVP (`docs/architecture/spec.md` §1–§15) is complete.** The team also built most post-MVP items in `docs/architecture/spec.md` §16 on purpose (user decision, 6 Nov 2026). §16 gives the status of each item.
+2. **Output verification (§16.2) is disabled** (`VERIFICATION_ENABLED=false`) and will be designed again later. Do not turn it on, extend it, or build on its draft code (`gateway/src/inference/verification.ts`) unless the user asks.
    - Still out of scope: Postgres, multiple gateways, speculative decoding, any change inside Parallax (runtime hooks in `pool/hooks/` are allowed).
    - Live-test the §16 features before you rely on them; many have unit tests only.
 3. **Do not design against planned items.** Keep the data that the spec says to keep (hashes, routes, transcripts).
 4. **No new features, abstractions, or "improvements"** that the current task does not need. No plugin systems, no generic frameworks, no premature configuration.
-5. **Work on one task at a time.** Each task maps to a step in `docs/HANDOFF.md` §5. Finish it, meet its "done when", then stop and report.
+5. **Work on one task at a time.** Each task maps to a step in `docs/engineering/handoff.md` §5. Finish it, meet its "done when", then stop and report.
 6. If you think the spec should change, **propose** the change and wait for approval. Do not change scope on your own.
 
 ---
@@ -50,7 +49,7 @@ If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wron
 | Directory | **Arkiv** for nodes, pools, models, account stats. Node registry lives in Arkiv, not in a contract. |
 | Router | Model → pool, from Arkiv pool listings. Score = reliability × (1 − load). Parallax picks nodes inside the pool. |
 | Reputation | Reliability only (success 0.7 + uptime 0.3). No credit penalties. |
-| Incentives | Credit formula, 90/5/5 split, self-request rule, starter credits: `docs/SPEC.md` §8. Do not invent new rules. |
+| Incentives | Credit formula, 90/5/5 split, self-request rule, starter credits: `docs/architecture/spec.md` §8. Do not invent new rules. |
 
 ---
 
@@ -58,12 +57,12 @@ If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wron
 
 1. Keep code simple and direct. Prefer a plain function over a class hierarchy.
 2. Use the types in `shared/` for every cross-component interface. If an interface changes, change `shared/` first, then all users.
-3. Configuration comes from `.env`. Every new key must also go into the matching `.env.example` and `docs/HANDOFF.md` §8.
+3. Configuration comes from `.env`. Every new key must also go into the matching `.env.example` and `docs/engineering/handoff.md` §8.
 4. No hard-coded secrets, IPs, or keys in code. IPs change at the venue.
 5. Handle errors at the boundaries (HTTP, Parallax, Hedera, Arkiv, World). Return clear errors. Do not swallow errors.
 6. Write tests for money logic: cost calculation, split, hold/settle, Merkle proofs, contract claims. Other code: test the happy path and one failure path.
 7. Hedera EVM: `msg.value` is in **tinybars** inside the contract. Test the units.
-8. Do not write to Arkiv per request (blocks are ~2 s). Follow the write rates in `docs/SPEC.md` §11.4.
+8. Do not write to Arkiv per request (blocks are ~2 s). Follow the write rates in `docs/architecture/spec.md` §11.4.
 9. Do not block a user request on HCS or Arkiv writes. Write asynchronously.
 
 ---
@@ -87,7 +86,7 @@ If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wron
 3. Download models **before** a node joins. Nodes use `HF_HUB_OFFLINE=1`. The scheduler does **not**.
 4. Mac nodes use `--kv-cache-memory-fraction 0.25 --max-sequence-length 4096`.
 5. Never send `logprobs` to Parallax. Send `"chat_template_kwargs": {"enable_thinking": false}` unless the user asks for thinking.
-6. Use the known-good commands in `docs/HANDOFF.md` §3.1. Do not invent new flags without a reason.
+6. Use the known-good commands in `docs/engineering/handoff.md` §3.1. Do not invent new flags without a reason.
 7. Do not run long benchmarks or tuning loops unless the task asks for them.
 
 ---
@@ -105,7 +104,7 @@ If these documents conflict, `docs/SPEC.md` wins. If the spec is unclear or wron
 
 ## 8. Definition of done (for any task)
 
-- The "done when" check in `docs/HANDOFF.md` §5 passes, and you show the evidence.
+- The "done when" check in `docs/engineering/handoff.md` §5 passes, and you show the evidence.
 - Tests for money logic pass.
 - `.env.example` and docs are updated if keys or behaviour changed.
 - No secrets in the diff (`git diff --cached` checked).

@@ -7,7 +7,7 @@ import { ChatCompletionResponse, ErrorResponse, ModelsResponse, REQUEST_ID_HEADE
 import { loadConfig } from "../src/config.ts";
 import { openDb, TABLES, type Db } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import type { Completion } from "../src/chat.ts";
+import type { Completion } from "../src/inference/chat.ts";
 import { signer, testAccount, TEST_JWT_SECRET, testDirectory } from "./helpers.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";

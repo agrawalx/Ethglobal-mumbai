@@ -10,8 +10,8 @@ import { hederaTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { openDb } from "../src/db.ts";
 import { signerFromSeed } from "../src/events.ts";
-import { PAYOUT_ABI_V2, privateKey } from "../src/payout-chain.ts";
-import { applyResolution, evidenceHash, planResolution } from "../src/dispute.ts";
+import { PAYOUT_ABI_V2, privateKey } from "../src/payments/payout-chain.ts";
+import { applyResolution, evidenceHash, planResolution } from "../src/payments/dispute.ts";
 
 const { values } = parseArgs({ options: {
   broadcast: { type: "boolean", default: false }, dismiss: { type: "boolean", default: false },

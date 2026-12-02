@@ -22,6 +22,7 @@ node_modules/
 dist/
 out/
 .venv/
+.pytest_cache/
 __pycache__/
 *.pyc
 contracts/out/

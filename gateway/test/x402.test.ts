@@ -6,7 +6,7 @@ import { LedgerEvent, Receipt, REQUEST_ID_HEADER } from "@gpupool/shared";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
 import { createApp } from "../src/app.ts";
-import { createX402, priceTinybar } from "../src/x402.ts";
+import { createX402, priceTinybar } from "../src/payments/x402.ts";
 import { signer, TEST_JWT_SECRET, testDirectory } from "./helpers.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";
@@ -160,7 +160,7 @@ test("x402 + failover: paid once, first attempt fails, retry answers; one settle
 test("API key top-up through the real x402 server: 402 asks exactly hbar × 1e8 tinybar in HBAR; paid → 10 credits per HBAR on that key", async () => {
   const { app, db, cfg } = setup();
   const { testAccount } = await import("./helpers.ts");
-  const { createAgentKey } = await import("../src/incentives.ts");
+  const { createAgentKey } = await import("../src/payments/incentives.ts");
   const user = await testAccount(db, cfg);
   const key = createAgentKey(db, signer, user.accountId, "opencode", null);
   const topup = (headers: Record<string, string> = {}) => app.request("/v1/credits/topup", {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { canonicalJson, LedgerEvent } from "@gpupool/shared";
 import { openDb } from "../src/db.ts";
 import { recordEvent, signEvent, signerFromSeed, verifyEvent } from "../src/events.ts";
-import { flushOnce, startHcsWriter } from "../src/hcs.ts";
+import { flushOnce, startHcsWriter } from "../src/payments/hcs.ts";
 import { signer, TEST_SEED } from "./helpers.ts";
 
 test("signing: sig = ed25519 over canonical JSON without sig; verify helper accepts it and rejects tampering", () => {

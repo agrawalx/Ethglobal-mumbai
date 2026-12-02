@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { contentText, type ChatCompletionRequest, type ChatMessage } from "@gpupool/shared";
 import { cutMiddle, fitContext, marginTokens } from "../src/context.ts";
-import { estimateInputTokens } from "../src/ledger.ts";
+import { estimateInputTokens } from "../src/payments/ledger.ts";
 
 const MODEL = "Qwen/Qwen3-14B-FP8";
 const READ = { type: "function" as const, function: { name: "read", description: "Reads a file.\n\n" + "Long usage notes. ".repeat(80), parameters: { type: "object", properties: { filePath: { type: "string" } }, required: ["filePath"] } } };

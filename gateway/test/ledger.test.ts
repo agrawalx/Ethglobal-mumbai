@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { LedgerEvent, type Route } from "@gpupool/shared";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
-import { costMc, estimateInputTokens, expireStarterCredits, holdMc, releaseHold, settle, splitCost, tryHold, availableMc, paysNode } from "../src/ledger.ts";
-import { loginOrCreate } from "../src/accounts.ts";
+import { costMc, estimateInputTokens, expireStarterCredits, holdMc, releaseHold, settle, splitCost, tryHold, availableMc, paysNode } from "../src/payments/ledger.ts";
+import { loginOrCreate } from "../src/accounts/accounts.ts";
 import { balance, signer, TEST_JWT_SECRET } from "./helpers.ts";
 
 const cfg = loadConfig({ POOL_COORDINATOR_URL: "http://127.0.0.1:1", DATABASE_PATH: ":memory:", JWT_SECRET: TEST_JWT_SECRET });

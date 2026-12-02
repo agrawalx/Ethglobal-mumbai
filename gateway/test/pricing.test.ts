@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LedgerEvent, PRICE_HEADER, Receipt } from "@gpupool/shared";
-import { createPricing } from "../src/pricing.ts";
+import { createPricing } from "../src/payments/pricing.ts";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
-import { costMc, holdMc, splitCost } from "../src/ledger.ts";
-import { createRouter } from "../src/router.ts";
+import { costMc, holdMc, splitCost } from "../src/payments/ledger.ts";
+import { createRouter } from "../src/providers/router.ts";
 import { createApp } from "../src/app.ts";
-import { createPoolQueue } from "../src/queue.ts";
-import { affordableTokens } from "../src/budget.ts";
+import { createPoolQueue } from "../src/inference/queue.ts";
+import { affordableTokens } from "../src/accounts/budget.ts";
 import { balance, signer, testAccount, testDirectory, TEST_JWT_SECRET, TEST_NODE } from "./helpers.ts";
 
 const cfg = loadConfig({ DATABASE_PATH: ":memory:", POOL_COORDINATOR_URL: "http://127.0.0.1:3001", JWT_SECRET: TEST_JWT_SECRET });

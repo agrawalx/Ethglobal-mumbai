@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadConfig } from "../src/config.ts";
 import { openDb } from "../src/db.ts";
-import { agentFromToken, creditTopup } from "../src/incentives.ts";
+import { agentFromToken, creditTopup } from "../src/payments/incentives.ts";
 import { signer, TEST_JWT_SECRET, TEST_SEED } from "./helpers.ts";
 
 const SCRIPT = new URL("../scripts/api-key.ts", import.meta.url).pathname;

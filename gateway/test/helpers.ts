@@ -1,11 +1,11 @@
 import { keccak256, toBytes } from "viem";
-import type { Directory } from "../src/router.ts";
+import type { Directory } from "../src/providers/router.ts";
 export const TEST_NODE = "0x" + "f".repeat(40);
 import type { Config } from "../src/config.ts";
 import type { Db } from "../src/db.ts";
 import { signerFromSeed } from "../src/events.ts";
-import { loginOrCreate } from "../src/accounts.ts";
-import { issueToken } from "../src/auth.ts";
+import { loginOrCreate } from "../src/accounts/accounts.ts";
+import { issueToken } from "../src/accounts/auth.ts";
 
 /** Test-only secrets (not real keys). */
 export const TEST_JWT_SECRET = "test-jwt-secret-not-real";
